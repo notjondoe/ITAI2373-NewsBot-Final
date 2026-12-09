@@ -21,3 +21,4 @@ def test_lda_and_nmf_fit_transform():
         assert len(words) == 5
         clusters = tm.assign_clusters()
         assert len(clusters) == len(docs)
+        

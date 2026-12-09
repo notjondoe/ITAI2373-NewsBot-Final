@@ -27,3 +27,4 @@ def test_classifier_train_and_predict():
     assert len(preds) == 2
     assert "primary_category" in preds[0]
     assert 0.0 <= preds[0]["confidence"] <= 1.0
+

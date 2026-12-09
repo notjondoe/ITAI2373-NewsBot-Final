@@ -30,3 +30,4 @@ def test_end_to_end_query_pipeline():
 
     sentiment_reply = qp.process("What is the sentiment breakdown for tech?")
     assert "Sentiment Breakdown" in sentiment_reply
+

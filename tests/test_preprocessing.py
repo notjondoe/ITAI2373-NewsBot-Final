@@ -37,3 +37,4 @@ def test_data_validator_removes_duplicates_and_short_rows():
     clean_df = validator.validate_and_clean(df)
     assert len(clean_df) == 1
     assert clean_df.iloc[0]["category"] == "business"
+

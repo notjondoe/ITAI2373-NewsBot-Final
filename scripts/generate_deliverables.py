@@ -228,23 +228,24 @@ def generate_all_notebooks() -> None:
     for fname, title, overview, cells in notebooks:
         make_notebook(fname, title, overview, cells)
 
-
 def write_pdf(path: Path, title: str, subtitle: str, sections: list[tuple[str, str]]) -> None:
     pdf = FPDF()
     pdf.set_auto_page_break(auto=True, margin=15)
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 18)
-    pdf.multi_cell(0, 10, title.encode("latin-1", "replace").decode("latin-1"))
+    pdf.multi_cell(0, 10, title.encode("latin-1", "replace").decode("latin-1"), new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "I", 11)
-    pdf.multi_cell(0, 7, subtitle.encode("latin-1", "replace").decode("latin-1"))
+    pdf.multi_cell(0, 7, subtitle.encode("latin-1", "replace").decode("latin-1"), new_x="LMARGIN", new_y="NEXT")
     pdf.ln(5)
 
     for heading, body in sections:
         pdf.set_font("Helvetica", "B", 13)
-        pdf.multi_cell(0, 8, heading.encode("latin-1", "replace").decode("latin-1"))
+        pdf.multi_cell(0, 8, heading.encode("latin-1", "replace").decode("latin-1"), new_x="LMARGIN", new_y="NEXT")
         pdf.set_font("Helvetica", "", 10.5)
-        pdf.multi_cell(0, 6, body.encode("latin-1", "replace").decode("latin-1"))
+        pdf.multi_cell(0, 6, body.encode("latin-1", "replace").decode("latin-1"), new_x="LMARGIN", new_y="NEXT")
         pdf.ln(4)
+
+    pdf.output(str(path))
 
     pdf.output(str(path))
 
